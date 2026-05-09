@@ -6,25 +6,29 @@ import { Particles } from "./Particles";
 export function Hero() {
   return (
     <section className="relative min-h-[100svh] flex items-center pt-32 pb-24 overflow-hidden">
-      {/* Cinematic layered background */}
-      <div className="absolute inset-0 -z-10">
-        <img
-          src={heroMountains}
-          alt=""
-          aria-hidden
-          className="absolute inset-0 w-full h-full object-cover scale-105 motion-safe:animate-[breathe_18s_ease-in-out_infinite]"
-        />
+      {/* Cinematic layered background — GPU-friendly: animation on transform, contained, no blur on the image */}
+      <div className="absolute inset-0 -z-10 [contain:paint] [transform:translateZ(0)]">
+        <div className="absolute inset-0 motion-safe:animate-[breathe_18s_ease-in-out_infinite] will-change-transform [backface-visibility:hidden]">
+          <img
+            src={heroMountains}
+            alt=""
+            aria-hidden
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover scale-110"
+          />
+        </div>
         {/* depth gradients — softer top, deeper bottom for legibility */}
         <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.18_0.025_155)]/20 via-[oklch(0.18_0.025_155)]/55 to-[oklch(0.14_0.02_155)]/95" />
         <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.18_0.025_155)]/55 via-transparent to-[oklch(0.18_0.025_155)]/45" />
         <div className="absolute inset-0 bg-hero-glow opacity-70 mix-blend-soft-light" />
-        <div className="absolute inset-0 vignette" />
+        <div className="absolute inset-0 vignette pointer-events-none" />
       </div>
 
-      {/* Ambient glow orbs */}
-      <div aria-hidden className="absolute -top-20 left-10 size-[28rem] rounded-full bg-[oklch(0.5_0.12_158_/_0.35)] blur-[120px] animate-breathe" />
-      <div aria-hidden className="absolute top-40 right-0 size-[32rem] rounded-full bg-[oklch(0.78_0.11_85_/_0.25)] blur-[140px] animate-breathe" style={{ animationDelay: "2.5s" }} />
-      <div aria-hidden className="absolute -bottom-24 left-1/3 size-[26rem] rounded-full bg-[oklch(0.68_0.07_140_/_0.25)] blur-[120px] animate-breathe" style={{ animationDelay: "4.5s" }} />
+      {/* Ambient glow orbs — fewer, lighter blur, transform-only animation */}
+      <div aria-hidden className="hidden sm:block absolute -top-20 left-10 size-[24rem] rounded-full bg-[oklch(0.5_0.12_158_/_0.3)] blur-3xl motion-safe:animate-breathe will-change-transform [transform:translateZ(0)]" />
+      <div aria-hidden className="hidden md:block absolute top-40 right-0 size-[28rem] rounded-full bg-[oklch(0.78_0.11_85_/_0.22)] blur-3xl motion-safe:animate-breathe will-change-transform [transform:translateZ(0)]" style={{ animationDelay: "2.5s" }} />
 
       <Particles />
 
