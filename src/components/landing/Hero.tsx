@@ -12,12 +12,12 @@ export function Hero() {
           src={heroMountains}
           alt=""
           aria-hidden
-          className="absolute inset-0 w-full h-full object-cover scale-105"
+          className="absolute inset-0 w-full h-full object-cover scale-105 motion-safe:animate-[breathe_18s_ease-in-out_infinite]"
         />
-        {/* depth gradients */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.18_0.025_155)]/40 via-[oklch(0.18_0.025_155)]/55 to-[oklch(0.18_0.025_155)]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.18_0.025_155)]/70 via-transparent to-[oklch(0.18_0.025_155)]/40" />
-        <div className="absolute inset-0 bg-hero-glow opacity-90" />
+        {/* depth gradients — softer top, deeper bottom for legibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.18_0.025_155)]/20 via-[oklch(0.18_0.025_155)]/55 to-[oklch(0.14_0.02_155)]/95" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.18_0.025_155)]/55 via-transparent to-[oklch(0.18_0.025_155)]/45" />
+        <div className="absolute inset-0 bg-hero-glow opacity-70 mix-blend-soft-light" />
         <div className="absolute inset-0 vignette" />
       </div>
 
