@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X, Leaf } from "lucide-react";
 
 const links = [
-  { href: "#features", label: "Features" },
-  { href: "#testimonials", label: "Customers" },
-  { href: "#pricing", label: "Pricing" },
+  { href: "#features", label: "Practices" },
+  { href: "#testimonials", label: "Stories" },
+  { href: "#pricing", label: "Membership" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -28,15 +28,15 @@ export function Navbar() {
       className="fixed top-0 inset-x-0 z-50 px-4 pt-4"
     >
       <nav
-        className={`mx-auto max-w-6xl flex items-center justify-between rounded-2xl px-4 sm:px-6 py-3 transition-all ${
-          scrolled ? "glass-strong shadow-card" : "glass"
+        className={`mx-auto max-w-6xl flex items-center justify-between rounded-full px-5 sm:px-6 py-3 transition-all ${
+          scrolled ? "glass-strong shadow-soft" : "glass"
         }`}
       >
         <a href="#" className="flex items-center gap-2 group">
-          <span className="grid place-items-center size-8 rounded-lg bg-gradient-brand shadow-glow">
-            <Sparkles className="size-4 text-primary-foreground" />
+          <span className="grid place-items-center size-9 rounded-full bg-gradient-brand shadow-glow">
+            <Leaf className="size-4 text-primary-foreground" />
           </span>
-          <span className="font-semibold tracking-tight text-foreground">Lumen<span className="text-gradient">AI</span></span>
+          <span className="font-display text-lg tracking-tight text-foreground">Solace</span>
         </a>
 
         <div className="hidden md:flex items-center gap-1">
@@ -44,7 +44,7 @@ export function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-white/5"
+              className="px-3.5 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-white/60"
             >
               {l.label}
             </a>
@@ -55,14 +55,14 @@ export function Navbar() {
           <a href="#" className="text-sm text-muted-foreground hover:text-foreground px-3 py-2">Sign in</a>
           <a
             href="#cta"
-            className="text-sm font-medium px-4 py-2 rounded-lg bg-gradient-brand text-primary-foreground shadow-glow hover:opacity-95 transition"
+            className="text-sm font-medium px-5 py-2.5 rounded-full bg-gradient-brand text-primary-foreground shadow-glow hover:opacity-95 transition"
           >
-            Get started
+            Begin
           </a>
         </div>
 
         <button
-          className="md:hidden p-2 rounded-lg text-foreground hover:bg-white/5"
+          className="md:hidden p-2 rounded-full text-foreground hover:bg-white/60"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -74,15 +74,15 @@ export function Navbar() {
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden mx-auto max-w-6xl mt-2 glass-strong rounded-2xl p-4 flex flex-col gap-1"
+          className="md:hidden mx-auto max-w-6xl mt-2 glass-strong rounded-3xl p-4 flex flex-col gap-1"
         >
           {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="px-3 py-2 rounded-lg hover:bg-white/5 text-sm">
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="px-3 py-2 rounded-xl hover:bg-white/60 text-sm">
               {l.label}
             </a>
           ))}
-          <a href="#cta" onClick={() => setOpen(false)} className="mt-2 text-center text-sm font-medium px-4 py-2 rounded-lg bg-gradient-brand text-primary-foreground">
-            Get started
+          <a href="#cta" onClick={() => setOpen(false)} className="mt-2 text-center text-sm font-medium px-4 py-2.5 rounded-full bg-gradient-brand text-primary-foreground">
+            Begin
           </a>
         </motion.div>
       )}
