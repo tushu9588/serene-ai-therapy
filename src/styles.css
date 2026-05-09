@@ -185,4 +185,13 @@
     color: transparent;
     animation: shimmer-x 6s linear infinite;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float,
+    .animate-drift,
+    .animate-breathe,
+    .text-shimmer {
+      animation: none !important;
+    }
+  }
 }
