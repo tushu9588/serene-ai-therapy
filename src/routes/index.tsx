@@ -12,10 +12,10 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "LumenAI — The AI workspace that thinks alongside your team" },
-      { name: "description", content: "Lumen turns scattered docs, calls and data into one intelligent surface. Multi-agent reasoning, realtime copilots and enterprise-grade security." },
-      { property: "og:title", content: "LumenAI — The AI workspace for modern teams" },
-      { property: "og:description", content: "Multi-agent AI that plans, decides and ships with your team." },
+      { title: "Solace — A sanctuary for the modern mind" },
+      { name: "description", content: "Guided meditations, breathwork, sleep stories and therapist-led journeys. Find your way back to stillness with Solace." },
+      { property: "og:title", content: "Solace — A sanctuary for the modern mind" },
+      { property: "og:description", content: "Practices rooted in psychology, somatic therapy and timeless wisdom." },
       { property: "og:type", content: "website" },
     ],
   }),

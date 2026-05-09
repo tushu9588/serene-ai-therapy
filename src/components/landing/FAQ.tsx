@@ -3,12 +3,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 
 const faqs = [
-  { q: "How is Lumen different from a generic chatbot?", a: "Lumen orchestrates specialised agents, tools and your data through a workflow engine — so it can plan, take actions and report back, not just answer." },
-  { q: "Will my data be used to train models?", a: "Never. We default to zero data retention with model providers and keep your data encrypted with AES-256 at rest." },
-  { q: "Can I bring my own model?", a: "Yes. Connect OpenAI, Anthropic, Google, Mistral or self-hosted models. Mix and match per workflow." },
-  { q: "How long does setup take?", a: "Most teams are running production workflows the same day. Enterprise deployments typically go live in under two weeks." },
-  { q: "Do you support SSO and audit logs?", a: "SAML SSO, SCIM, role-based access and full audit logs are included on the Enterprise plan." },
-  { q: "Is there a free trial?", a: "Starter is free forever. Pro includes a 14-day trial with full feature access — no card required." },
+  { q: "Is Solace a replacement for therapy?", a: "No. Solace complements professional care with daily practices, but it is not a substitute for therapy or medical treatment. We'll always point you to professional help when it matters." },
+  { q: "What if I've never meditated before?", a: "Most of our members haven't. Every journey begins with short, simple practices — three to five minutes is enough to start." },
+  { q: "Who creates the content?", a: "Our practices are co-created with licensed psychologists, somatic therapists, breathwork facilitators and meditation teachers from around the world." },
+  { q: "Can I use Solace offline?", a: "Yes. On Sanctuary and Circle plans you can download journeys, sleep stories and soundscapes for offline use." },
+  { q: "How private is my data?", a: "Deeply. Your reflections and mood entries are encrypted, never sold, and never used to train external models. Your inner life belongs to you." },
+  { q: "Can I cancel anytime?", a: "Yes — and pausing is always free. Return whenever the season feels right." },
 ];
 
 export function FAQ() {
@@ -17,21 +17,21 @@ export function FAQ() {
     <section id="faq" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-3xl px-4">
         <div className="text-center">
-          <div className="text-xs uppercase tracking-widest text-muted-foreground">FAQ</div>
-          <h2 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight">Questions, answered</h2>
+          <div className="text-xs uppercase tracking-[0.2em] text-[var(--forest)]/70">FAQ</div>
+          <h2 className="font-display mt-3 text-4xl sm:text-5xl tracking-tight">Questions, gently answered</h2>
         </div>
 
-        <div className="mt-12 space-y-3">
+        <div className="mt-14 space-y-3">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className="glass rounded-2xl overflow-hidden">
+              <div key={f.q} className="glass rounded-2xl overflow-hidden shadow-soft">
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left"
+                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
                 >
-                  <span className="text-sm sm:text-base font-medium">{f.q}</span>
-                  <Plus className={`size-4 shrink-0 transition-transform ${isOpen ? "rotate-45" : ""}`} />
+                  <span className="text-base font-medium">{f.q}</span>
+                  <Plus className={`size-4 shrink-0 transition-transform text-[var(--forest)] ${isOpen ? "rotate-45" : ""}`} />
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (
@@ -42,7 +42,7 @@ export function FAQ() {
                       transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
-                      <p className="px-5 pb-5 text-sm text-muted-foreground">{f.a}</p>
+                      <p className="px-6 pb-6 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>

@@ -1,31 +1,31 @@
-import { Sparkles, Github, Twitter, Linkedin } from "lucide-react";
+import { Leaf, Instagram, Twitter, Youtube } from "lucide-react";
 
 const cols = [
-  { title: "Product", links: ["Features", "Pricing", "Changelog", "Roadmap", "Status"] },
-  { title: "Company", links: ["About", "Customers", "Careers", "Press", "Contact"] },
-  { title: "Resources", links: ["Docs", "Blog", "Guides", "API reference", "Community"] },
-  { title: "Legal", links: ["Privacy", "Terms", "Security", "DPA", "Cookie policy"] },
+  { title: "Practice", links: ["Meditations", "Breathwork", "Sleep", "Journeys", "Journaling"] },
+  { title: "Solace", links: ["About", "Teachers", "Research", "Press", "Contact"] },
+  { title: "Resources", links: ["Library", "Blog", "Guides", "For workplaces", "Help center"] },
+  { title: "Considered", links: ["Privacy", "Terms", "Accessibility", "Ethics", "Cookies"] },
 ];
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/10 mt-10">
+    <footer className="relative border-t border-[var(--forest)]/10 mt-10">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid lg:grid-cols-[1.5fr_repeat(4,1fr)] gap-10">
           <div>
             <a href="#" className="flex items-center gap-2">
-              <span className="grid place-items-center size-8 rounded-lg bg-gradient-brand shadow-glow">
-                <Sparkles className="size-4 text-primary-foreground" />
+              <span className="grid place-items-center size-9 rounded-full bg-gradient-brand shadow-glow">
+                <Leaf className="size-4 text-primary-foreground" />
               </span>
-              <span className="font-semibold tracking-tight">Lumen<span className="text-gradient">AI</span></span>
+              <span className="font-display text-lg tracking-tight">Solace</span>
             </a>
-            <p className="mt-4 text-sm text-muted-foreground max-w-xs">
-              The AI workspace for teams who ship. Built for trust, tuned for speed.
+            <p className="mt-5 text-sm text-muted-foreground max-w-xs leading-relaxed">
+              A sanctuary for the modern mind. Made slowly, with care, by humans who needed it too.
             </p>
-            <div className="mt-5 flex items-center gap-2">
-              {[Twitter, Github, Linkedin].map((Icon, i) => (
-                <a key={i} href="#" className="size-9 grid place-items-center rounded-lg glass hover:bg-white/10 transition">
-                  <Icon className="size-4" />
+            <div className="mt-6 flex items-center gap-2">
+              {[Instagram, Twitter, Youtube].map((Icon, i) => (
+                <a key={i} href="#" className="size-10 grid place-items-center rounded-full glass hover:bg-white/80 transition">
+                  <Icon className="size-4 text-[var(--forest)]" />
                 </a>
               ))}
             </div>
@@ -33,7 +33,7 @@ export function Footer() {
 
           {cols.map((c) => (
             <div key={c.title}>
-              <div className="text-sm font-semibold">{c.title}</div>
+              <div className="font-display text-base">{c.title}</div>
               <ul className="mt-4 space-y-2.5">
                 {c.links.map((l) => (
                   <li key={l}>
@@ -45,12 +45,9 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
-          <div>© {new Date().getFullYear()} Lumen Labs, Inc. All rights reserved.</div>
-          <div className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            All systems normal
-          </div>
+        <div className="mt-14 pt-6 border-t border-[var(--forest)]/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
+          <div>© {new Date().getFullYear()} Solace Wellness Co. Made with care.</div>
+          <div className="italic font-display">Breathe. You're already home.</div>
         </div>
       </div>
     </footer>
