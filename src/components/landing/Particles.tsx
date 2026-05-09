@@ -10,22 +10,35 @@ const SEED = [
 ];
 
 export function Particles({ className = "" }: { className?: string }) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+    // Lower particle count on smaller / lower-end screens.
+    const isSmall = window.matchMedia("(max-width: 768px)").matches;
+    setCount(isSmall ? 8 : SEED.length);
+  }, []);
+
+  if (count === 0) return null;
+
   return (
-    <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
-      {SEED.map(([x, y, s, d], i) => (
+    <div
+      aria-hidden
+      className={`pointer-events-none absolute inset-0 overflow-hidden [contain:paint] ${className}`}
+    >
+      {SEED.slice(0, count).map(([x, y, s, d], i) => (
         <span
           key={i}
-          className="absolute rounded-full bg-[oklch(0.85_0.1_95_/_0.6)] animate-drift"
+          className="absolute rounded-full bg-[oklch(0.85_0.1_95_/_0.6)] motion-safe:animate-drift will-change-transform [transform:translateZ(0)] [backface-visibility:hidden]"
           style={{
             left: `${x}%`,
             top: `${y}%`,
             width: `${s}px`,
             height: `${s}px`,
             animationDelay: `${d}s`,
-            boxShadow: "0 0 12px oklch(0.85 0.1 95 / 0.7)",
+            boxShadow: "0 0 10px oklch(0.85 0.1 95 / 0.6)",
           }}
         />
       ))}
