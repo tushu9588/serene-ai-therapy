@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Play, Sparkles, Wind, Heart } from "lucide-react";
-import heroMountains from "@/assets/hero-mountains.jpg";
+import heroMountains from "@/assets/hero-cinematic.png";
 import { Particles } from "./Particles";
 
 export function Hero() {
